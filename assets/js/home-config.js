@@ -28,7 +28,8 @@ const CONFIG={
     {name:'GM Yatu',industry:'Retail',sub:'Meta ads, reel-led campaigns',ch:['Meta Ads'],logo:'/assets/img/clients/gm-yatu.webp'},
     {name:'GlobeTrek Overseas',industry:'Recruitment',sub:'Recruitment / overseas leads',ch:['Meta Ads'],logo:'/assets/img/clients/globetrek-overseas.webp'},
     {name:'ScalUp Agency',industry:'Recruitment',sub:'Recruitment marketing campaigns',ch:['Meta Ads'],logo:'/assets/img/clients/scalup-agency.webp'},
-    {name:'Global Chinar',industry:'Agency',sub:'Digital marketing agency · current role',ch:['Meta Ads','Google Ads'],logo:'/assets/img/clients/global-chinar.webp'}
+    {name:'Global Chinar',industry:'Agency',sub:'Digital marketing agency · current role',ch:['Meta Ads','Google Ads'],logo:'/assets/img/clients/global-chinar.webp'},
+    {name:'Jinjou',industry:'Website',sub:'Website design & development',ch:['Website Development'],logo:'/assets/img/clients/jinjou.webp'}
   ],
   /* WEBSITES I'VE BUILT. screenshot: optional path/data URI to a full-page capture (auto-scrolls on hover). color: brand colour for the CSS mockup. cat: project category label shown on the card. wide: true renders the full-width featured layout. logo: optional client logo path shown in the card header — only set when I actually have the official asset on file. */
   WEBSITES:[
