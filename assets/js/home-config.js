@@ -70,15 +70,19 @@ const CONFIG={
     // dates as before, just no longer crammed into one line. Kept in the original order.
     {period:'Jun to Oct 2026',role:'Performance Marketer',org:'ScalUp Agency',text:'Performance accounts across travel, hospitality, retail and recruitment.'},
     {period:'Jan to Oct 2026',role:'Meta Ads Executive',org:'ScalUp Agency'},
-    // "Earlier chapter" entries have no specific dates on file — `note` renders a small
-    // placeholder tag (see xpHTML()) rather than leaving the gap unexplained.
+    // "Earlier chapter" entries below have no confirmed dates on file. Per the Dec 2026
+    // brief (Phase 1, item 1): entries with a `note` set are HIDDEN from the live timeline
+    // by xpHTML() rather than shown with a "dates to confirm" flag. They stay in this array,
+    // commented data intact, so nothing is lost — remove `note` (and fill in real `period`)
+    // once Suhail supplies the real dates, and the role reappears on the site automatically.
+    // [NEEDS SUHAIL'S INPUT: real start/end dates for each role below]
     {period:'Earlier chapter',role:'PhonePe',org:'Digital payments',note:'Dates to confirm'},
     {period:'Earlier chapter',role:'Shriram Life Insurance',org:'Insurance',note:'Dates to confirm'},
     {period:'Earlier chapter',role:'J&K Bank',org:'Banking',note:'Dates to confirm'},
     {period:'Earlier chapter',role:'Jamkash Vehiceads',org:'',note:'Dates to confirm'},
-    // FLAGGED FOR SUHAIL'S REVIEW (see redesign brief, item 9): no org or dates on file
-    // for this one. Left in per instructions — do not delete; confirm details or whether
-    // it should stay before this goes live.
+    // No org or dates on file for this one at all — confirm whether it belongs on the
+    // timeline, and if so with what org/dates, before it's unhidden.
+    // [NEEDS SUHAIL'S INPUT: org + dates, or confirm removal]
     {period:'Earlier chapter',role:'Mattsen Kumar',org:'',note:'Dates to confirm · flagged for your review'}
   ],
   TOOLS:[['Meta Ads Manager','Paid social','mega'],['Google Ads','Paid search','target'],['GA4','Analytics','chart'],['Pixel + CAPI','Attribution','pulse'],['Google Tag Manager','Tracking','tag'],['WhatsApp Business API','Conversations','msg'],['CRM hand-off','Lead routing','route'],['Zapier / n8n','Workflows','bolt'],['Claude / ChatGPT automations','AI flows','bot']]
