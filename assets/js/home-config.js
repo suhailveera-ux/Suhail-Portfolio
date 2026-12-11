@@ -41,14 +41,20 @@ const CONFIG={
     // ,{name:'Kroma Motorwerks',url:'https://',domain:'',desc:'',tags:[],color:'#ff5c70',mono:'KM',screenshot:''}
     // ,{name:'Roohani Foods',url:'https://',domain:'',desc:'',tags:[],color:'#f29f3a',mono:'RF',screenshot:''}
   ],
-  /* SELECTED WORK. metric is an editable placeholder label, never a number I invented. */
+  /* SELECTED WORK (case studies). `result` is a factual outcome sentence — the only thing
+   shown until real numbers exist. Add metricLabel+before+after (+ optional timeframe) to
+   any entry once Suhail supplies real figures, and workHTML() renders a proper before→after
+   stat instead of the sentence; see caseResultHTML() in home-main.js. Dropped the old
+   `metric` arrow labels ("Direct enquiries ↑" etc.) per the Dec 2026 brief (Phase 1, item 3)
+   — they read as real results but were never backed by a number.
+   [NEEDS SUHAIL'S INPUT: real before/after metrics + timeframe for any of the below] */
   WORK:[
-    {name:'California Houseboats',cat:'Hospitality · Meta + Google',problem:'Off-season demand relied on walk-ins and commission-heavy aggregators.',did:['Click-to-WhatsApp creative with direct booking enquiries.','Seasonal angles and audiences tested for Kashmir travel.'],result:'A direct enquiry channel the houseboat can own.',metric:'Direct enquiries ↑',logo:'/assets/img/clients/california-houseboats.webp'},
-    {name:'Paradise Gateway Homestay',cat:'Hospitality · Google + Instagram Reels',problem:'Strong reviews but little direct demand outside the OTAs.',did:['High-intent search terms mapped to direct enquiries.','Reels creative connected to a WhatsApp concierge flow.'],result:'A clearer route from discovery to direct booking.',metric:'Direct bookings ↑',logo:'/assets/img/clients/paradise-gateway-homestay.webp'},
-    {name:'Sight City Tour & Travels',cat:'Travel · Google Ads',problem:'National OTAs dominated the same tourist keywords on larger budgets.',did:['Search restructured around precise booking intent.','Negative keywords pruned, call-ready windows prioritised.'],result:'Spend directed to travellers ready to enquire.',metric:'Cost per enquiry ↓',logo:'/assets/img/clients/sight-city-tour-travels.webp'},
-    {name:'Terrific Kashmir Tours',cat:'Travel · Meta + Google',problem:'Package enquiries cooled off before an agent could reply.',did:['Paid lead forms brought into one qualification path.','AI follow-up asks dates, budget and group size.'],result:'A lead hand-off built around fast qualification.',metric:'Qualified leads ↑',logo:'/assets/img/clients/terrific-kashmir-tours.webp'},
-    {name:'Aryans Group of Colleges',cat:'Education · Meta',problem:'Admissions depended on seasonal walk-ins and agents.',did:['Admissions lead generation with course-specific creative.','Instant forms routed to counsellors on WhatsApp.'],result:'A steady, trackable admissions enquiry pipeline.',metric:'Qualified enquiries ↑',logo:'/assets/img/clients/aryans.webp'},
-    {name:'The Kashmir Paradise Tours',cat:'Travel · Website + Meta & Google',problem:'No owned funnel: traffic landed on social profiles and went cold.',did:['Built the site with a booking funnel and WhatsApp CTA.','Ran Meta and Google campaigns into it: site → ads → WhatsApp.'],result:'A full-funnel system the brand controls end to end.',metric:'Full-funnel enquiries ↑',site:'https://thekashmirparadisetours.com/'}
+    {name:'California Houseboats',cat:'Hospitality · Meta + Google',problem:'Off-season demand relied on walk-ins and commission-heavy aggregators.',did:['Click-to-WhatsApp creative with direct booking enquiries.','Seasonal angles and audiences tested for Kashmir travel.'],result:'A direct enquiry channel the houseboat can own.',logo:'/assets/img/clients/california-houseboats.webp'},
+    {name:'Paradise Gateway Homestay',cat:'Hospitality · Google + Instagram Reels',problem:'Strong reviews but little direct demand outside the OTAs.',did:['High-intent search terms mapped to direct enquiries.','Reels creative connected to a WhatsApp concierge flow.'],result:'A clearer route from discovery to direct booking.',logo:'/assets/img/clients/paradise-gateway-homestay.webp'},
+    {name:'Sight City Tour & Travels',cat:'Travel · Google Ads',problem:'National OTAs dominated the same tourist keywords on larger budgets.',did:['Search restructured around precise booking intent.','Negative keywords pruned, call-ready windows prioritised.'],result:'Spend directed to travellers ready to enquire.',logo:'/assets/img/clients/sight-city-tour-travels.webp'},
+    {name:'Terrific Kashmir Tours',cat:'Travel · Meta + Google',problem:'Package enquiries cooled off before an agent could reply.',did:['Paid lead forms brought into one qualification path.','AI follow-up asks dates, budget and group size.'],result:'A lead hand-off built around fast qualification.',logo:'/assets/img/clients/terrific-kashmir-tours.webp'},
+    {name:'Aryans Group of Colleges',cat:'Education · Meta',problem:'Admissions depended on seasonal walk-ins and agents.',did:['Admissions lead generation with course-specific creative.','Instant forms routed to counsellors on WhatsApp.'],result:'A steady, trackable admissions enquiry pipeline.',logo:'/assets/img/clients/aryans.webp'},
+    {name:'The Kashmir Paradise Tours',cat:'Travel · Website + Meta & Google',problem:'No owned funnel: traffic landed on social profiles and went cold.',did:['Built the site with a booking funnel and WhatsApp CTA.','Ran Meta and Google campaigns into it: site → ads → WhatsApp.'],result:'A full-funnel system the brand controls end to end.',site:'https://thekashmirparadisetours.com/'}
   ],
   SERVICES:[
     {a:'Meta',b:'Ads',short:'Meta',scene:'Audience network',desc:'Full-funnel Facebook and Instagram campaigns, from cold reach to a WhatsApp conversation. Creative tested weekly, spend moved only to proven winners.',chips:['Click-to-WhatsApp','Lookalike audiences','Creative testing']},
@@ -58,7 +64,10 @@ const CONFIG={
     {a:'AI',b:'Automation',short:'AI',scene:'Neural lead network',desc:'Chatbots and follow-up flows that greet, qualify and route every lead on WhatsApp, 24/7, so no enquiry goes cold.',chips:['WhatsApp chatbots','Lead qualification','CRM hand-off']}
   ],
   PROCESS:[{n:'01',name:'Audit',head:'Find the leak.',text:'Tracking, offer, audience and account structure. Fix what is broken before adding spend.'},{n:'02',name:'Creative test',head:'Find the hook.',text:'Test angles and formats in small rounds until actual audience response points to a winner.'},{n:'03',name:'Scale',head:'Follow the signal.',text:'Put budget behind proven campaigns and watch lead quality, not just traffic.'},{n:'04',name:'Automate with AI',head:'Never miss a lead.',text:'AI chatbots greet, qualify and route WhatsApp enquiries, including outside office hours.'}],
-  FLOW:{before:['Ad click','Slow website','Missed call','Lost lead'],after:['Ad click','WhatsApp','Chatbot qualifies','CRM','Closed deal']},
+  // stat: optional one-line real number for the before/after section's caption
+  // (e.g. "Average reply time: 4 hours → 90 seconds"). [NEEDS SUHAIL'S INPUT]
+  // Until supplied, flowHTML() shows the honest journey caption alone, no invented figure.
+  FLOW:{before:['Ad click','Slow website','Missed call','Lost lead'],after:['Ad click','WhatsApp','Chatbot qualifies','CRM','Closed deal'],stat:null},
   /* TESTIMONIALS: empty until real, verified client quotes are supplied — never invent feedback.
      Add entries like {quote:'...',name:'...',role:'...'} to bring the section back; it renders
      automatically (wordsHTML) and the Contact kicker number re-numbers itself either way. */

@@ -219,6 +219,9 @@ main,.ftr{position:relative;z-index:2}
 .pc-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-right:76px}.pc-name{font-size:clamp(20px,1.7vw,28px);font-weight:800;letter-spacing:-.05em;line-height:1.1}
 .pc-res{display:flex;flex-direction:column;gap:4px}.pc-k{font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ice)}
 .pc-v{font-size:clamp(26px,2.4vw,38px);font-weight:800;letter-spacing:-.05em;line-height:1.05;color:var(--lime)}
+/* Real before→after metric (once CONFIG.WORK entries supply metricLabel+before+after) */
+.pc-ba{display:flex;align-items:center;gap:10px}.pc-ba b{font-size:clamp(22px,2vw,32px);font-weight:800;letter-spacing:-.04em;line-height:1}.pc-ba b:first-child{color:var(--dim);font-weight:700}.pc-ba .pc-after{color:var(--lime)}.pc-ba i{width:18px;height:18px;flex:none;color:var(--lime)}.pc-ba i svg{width:100%;height:100%}
+.pc-tf{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .pc-blocks{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pc-blocks h4{font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ice);margin-bottom:6px}.pc-blocks p,.pc-blocks li{font-size:14.5px;line-height:1.5;color:var(--body)}.pc-blocks li{position:relative;padding-left:16px}.pc-blocks li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1.5px;background:var(--ice)}
 /* .work-ctl is shared with the client-words testimonial carousel (wordsHTML) */
 .work-ctl{display:flex;gap:8px;margin-left:auto}.work-ctl button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:50%;color:var(--ice);transition:border-color .25s,color .25s}.work-ctl button:hover{border-color:var(--lime);color:var(--lime)}.work-ctl svg{width:16px;height:16px}
@@ -323,7 +326,7 @@ main,.ftr{position:relative;z-index:2}
 .before .fl-link i{background:repeating-linear-gradient(90deg,rgba(169,220,242,.4) 0 6px,transparent 6px 13px)}.after .fl-link i{background:var(--lime);box-shadow:0 0 10px rgba(198,244,50,.5);overflow:hidden}
 .after .fl-link i::after{content:"";position:absolute;top:-2px;left:0;width:22px;height:6px;border-radius:3px;background:#fff;opacity:.9;animation:flp 2s linear infinite}@keyframes flp{from{transform:translateX(-22px)}to{transform:translateX(600%)}}
 .before .fl-link.brk::after{content:"×";position:absolute;left:50%;top:50%;translate:-50% -50%;font:700 18px/1 var(--mono);color:#e8a0a0;background:#0a140f;padding:0 6px}
-.flow-cap{max-width:80ch;margin-top:16px;font-size:15px;line-height:1.6;color:var(--dim)}
+.flow-cap{max-width:80ch;margin-top:16px;font-size:15px;line-height:1.6;color:var(--dim)}.flow-stat{color:var(--lime);font-weight:700}
 .car{position:relative}.car-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.car-track::-webkit-scrollbar{display:none}
 .tst-card{flex:0 0 min(100%,520px);scroll-snap-align:start;padding:28px;border:1px solid var(--hair);border-radius:20px;background:rgba(12,21,16,.92)}.tst-card blockquote{font-size:clamp(18px,1.5vw,23px);line-height:1.5;font-family:var(--serif);font-style:italic}.tst-card figcaption{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px;font:500 12px var(--mono);letter-spacing:.06em;color:var(--ice)}
 .car-nav{display:flex;align-items:center;gap:14px;margin-top:18px}.car-dots{display:flex;gap:8px}.car-dots button{width:44px;height:44px;display:grid;place-items:center}.car-dots button i{width:8px;height:8px;border-radius:50%;background:var(--edge);transition:background .3s,transform .3s}.car-dots button[aria-selected=true] i{background:var(--lime);transform:scale(1.4)}
