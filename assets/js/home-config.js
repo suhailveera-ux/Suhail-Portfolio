@@ -23,7 +23,7 @@ const CONFIG={
     {name:'Paradise Gateway Homestay',industry:'Hospitality',sub:'Hospitality · Google + Instagram Reels',ch:['Google Ads','Meta Ads'],logo:'/assets/img/clients/paradise-gateway-homestay.webp'},
     {name:'Sight City Tour & Travels',industry:'Travel',ch:['Google Ads'],logo:'/assets/img/clients/sight-city-tour-travels.webp'},
     {name:'Terrific Kashmir Tours',industry:'Travel',ch:['Meta Ads','Google Ads'],logo:'/assets/img/clients/terrific-kashmir-tours.webp'},
-    {name:'Travel EtiosKashmir',industry:'Travel',ch:['Meta Ads'],logo:'/assets/img/clients/travel-etioskashmir.webp'},
+    {name:'Travel Etios Kashmir',industry:'Travel',ch:['Meta Ads'],logo:'/assets/img/clients/travel-etioskashmir.webp'},
     {name:'Travel Spale',industry:'Travel',ch:['Meta Ads'],logo:'/assets/img/clients/travel-spale.webp'},
     {name:'GM Yatu',industry:'Retail',sub:'Meta ads, reel-led campaigns',ch:['Meta Ads'],logo:'/assets/img/clients/gm-yatu.webp'},
     {name:'GlobeTrek Overseas',industry:'Recruitment',sub:'Recruitment / overseas leads',ch:['Meta Ads'],logo:'/assets/img/clients/globetrek-overseas.webp'},
