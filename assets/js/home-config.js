@@ -23,7 +23,7 @@ const CONFIG={
     {name:'Paradise Gateway Homestay',industry:'Hospitality',sub:'Hospitality · Google + Instagram Reels',ch:['Google Ads','Meta Ads'],logo:'/assets/img/clients/paradise-gateway-homestay.webp'},
     {name:'Sight City Tour & Travels',industry:'Travel',ch:['Google Ads'],logo:'/assets/img/clients/sight-city-tour-travels.webp'},
     {name:'Terrific Kashmir Tours',industry:'Travel',ch:['Meta Ads','Google Ads'],logo:'/assets/img/clients/terrific-kashmir-tours.webp'},
-    {name:'Travel EtiosKashmir',industry:'Travel',ch:['Meta Ads'],logo:'/assets/img/clients/travel-etioskashmir.webp'},
+    {name:'Travel Etios Kashmir',industry:'Travel',ch:['Meta Ads'],logo:'/assets/img/clients/travel-etioskashmir.webp'},
     {name:'Travel Spale',industry:'Travel',ch:['Meta Ads'],logo:'/assets/img/clients/travel-spale.webp'},
     {name:'GM Yatu',industry:'Retail',sub:'Meta ads, reel-led campaigns',ch:['Meta Ads'],logo:'/assets/img/clients/gm-yatu.webp'},
     {name:'GlobeTrek Overseas',industry:'Recruitment',sub:'Recruitment / overseas leads',ch:['Meta Ads'],logo:'/assets/img/clients/globetrek-overseas.webp'},
@@ -41,24 +41,51 @@ const CONFIG={
     // ,{name:'Kroma Motorwerks',url:'https://',domain:'',desc:'',tags:[],color:'#ff5c70',mono:'KM',screenshot:''}
     // ,{name:'Roohani Foods',url:'https://',domain:'',desc:'',tags:[],color:'#f29f3a',mono:'RF',screenshot:''}
   ],
-  /* SELECTED WORK. metric is an editable placeholder label, never a number I invented. */
+  /* SELECTED WORK (case studies). `result` is a factual outcome sentence — the only thing
+   shown until real numbers exist. Add metricLabel+before+after (+ optional timeframe) to
+   any entry once Suhail supplies real figures, and workHTML() renders a proper before→after
+   stat instead of the sentence; see caseResultHTML() in home-main.js. Dropped the old
+   `metric` arrow labels ("Direct enquiries ↑" etc.) per the Dec 2026 brief (Phase 1, item 3)
+   — they read as real results but were never backed by a number.
+   [NEEDS SUHAIL'S INPUT: real before/after metrics + timeframe for any of the below] */
   WORK:[
-    {name:'California Houseboats',cat:'Hospitality · Meta + Google',problem:'Off-season demand relied on walk-ins and commission-heavy aggregators.',did:['Click-to-WhatsApp creative with direct booking enquiries.','Seasonal angles and audiences tested for Kashmir travel.'],result:'A direct enquiry channel the houseboat can own.',metric:'Direct enquiries ↑',logo:'/assets/img/clients/california-houseboats.webp'},
-    {name:'Paradise Gateway Homestay',cat:'Hospitality · Google + Instagram Reels',problem:'Strong reviews but little direct demand outside the OTAs.',did:['High-intent search terms mapped to direct enquiries.','Reels creative connected to a WhatsApp concierge flow.'],result:'A clearer route from discovery to direct booking.',metric:'Direct bookings ↑',logo:'/assets/img/clients/paradise-gateway-homestay.webp'},
-    {name:'Sight City Tour & Travels',cat:'Travel · Google Ads',problem:'National OTAs dominated the same tourist keywords on larger budgets.',did:['Search restructured around precise booking intent.','Negative keywords pruned, call-ready windows prioritised.'],result:'Spend directed to travellers ready to enquire.',metric:'Cost per enquiry ↓',logo:'/assets/img/clients/sight-city-tour-travels.webp'},
-    {name:'Terrific Kashmir Tours',cat:'Travel · Meta + Google',problem:'Package enquiries cooled off before an agent could reply.',did:['Paid lead forms brought into one qualification path.','AI follow-up asks dates, budget and group size.'],result:'A lead hand-off built around fast qualification.',metric:'Qualified leads ↑',logo:'/assets/img/clients/terrific-kashmir-tours.webp'},
-    {name:'Aryans Group of Colleges',cat:'Education · Meta',problem:'Admissions depended on seasonal walk-ins and agents.',did:['Admissions lead generation with course-specific creative.','Instant forms routed to counsellors on WhatsApp.'],result:'A steady, trackable admissions enquiry pipeline.',metric:'Qualified enquiries ↑',logo:'/assets/img/clients/aryans.webp'},
-    {name:'The Kashmir Paradise Tours',cat:'Travel · Website + Meta & Google',problem:'No owned funnel: traffic landed on social profiles and went cold.',did:['Built the site with a booking funnel and WhatsApp CTA.','Ran Meta and Google campaigns into it: site → ads → WhatsApp.'],result:'A full-funnel system the brand controls end to end.',metric:'Full-funnel enquiries ↑',site:'https://thekashmirparadisetours.com/'}
+    {name:'California Houseboats',cat:'Hospitality · Meta + Google',problem:'Off-season demand relied on walk-ins and commission-heavy aggregators.',did:['Click-to-WhatsApp creative with direct booking enquiries.','Seasonal angles and audiences tested for Kashmir travel.'],result:'A direct enquiry channel the houseboat can own.',logo:'/assets/img/clients/california-houseboats.webp'},
+    {name:'Paradise Gateway Homestay',cat:'Hospitality · Google + Instagram Reels',problem:'Strong reviews but little direct demand outside the OTAs.',did:['High-intent search terms mapped to direct enquiries.','Reels creative connected to a WhatsApp concierge flow.'],result:'A clearer route from discovery to direct booking.',logo:'/assets/img/clients/paradise-gateway-homestay.webp'},
+    {name:'Sight City Tour & Travels',cat:'Travel · Google Ads',problem:'National OTAs dominated the same tourist keywords on larger budgets.',did:['Search restructured around precise booking intent.','Negative keywords pruned, call-ready windows prioritised.'],result:'Spend directed to travellers ready to enquire.',logo:'/assets/img/clients/sight-city-tour-travels.webp'},
+    {name:'Terrific Kashmir Tours',cat:'Travel · Meta + Google',problem:'Package enquiries cooled off before an agent could reply.',did:['Paid lead forms brought into one qualification path.','AI follow-up asks dates, budget and group size.'],result:'A lead hand-off built around fast qualification.',logo:'/assets/img/clients/terrific-kashmir-tours.webp'},
+    {name:'Aryans Group of Colleges',cat:'Education · Meta',problem:'Admissions depended on seasonal walk-ins and agents.',did:['Admissions lead generation with course-specific creative.','Instant forms routed to counsellors on WhatsApp.'],result:'A steady, trackable admissions enquiry pipeline.',logo:'/assets/img/clients/aryans.webp'},
+    {name:'The Kashmir Paradise Tours',cat:'Travel · Website + Meta & Google',problem:'No owned funnel: traffic landed on social profiles and went cold.',did:['Built the site with a booking funnel and WhatsApp CTA.','Ran Meta and Google campaigns into it: site → ads → WhatsApp.'],result:'A full-funnel system the brand controls end to end.',site:'https://thekashmirparadisetours.com/'}
   ],
   SERVICES:[
     {a:'Meta',b:'Ads',short:'Meta',scene:'Audience network',desc:'Full-funnel Facebook and Instagram campaigns, from cold reach to a WhatsApp conversation. Creative tested weekly, spend moved only to proven winners.',chips:['Click-to-WhatsApp','Lookalike audiences','Creative testing']},
     {a:'Google',b:'Ads',short:'Google',scene:'Conversion funnel',desc:'Search and Performance Max tuned to high-intent queries. Every call, form and booking enquiry gets a clear path back to spend.',chips:['Search & Performance Max','Conversion tracking','Landing pages']},
     {a:'Website',b:'Development',short:'Web',scene:'Landing page build',desc:'Fast, mobile-first websites and landing pages that match the promise of the ad and turn clicks into enquiries.',chips:['Landing pages','Speed & Core Web Vitals','WhatsApp & form capture'],cta:true},
     {a:'Local',b:'SEO',short:'SEO',scene:'Search ranking climb',desc:'Local and on-page SEO so you show up when people search “hotel in Srinagar” without paying for every click.',chips:['Local SEO','On-page & content','Google Business Profile']},
-    {a:'AI',b:'Automation',short:'AI',scene:'Neural lead network',desc:'Chatbots and follow-up flows that greet, qualify and route every lead on WhatsApp, 24/7, so no enquiry goes cold.',chips:['WhatsApp chatbots','Lead qualification','CRM hand-off']}
+    {a:'AI',b:'Automation',short:'AI',scene:'Neural lead network',desc:'Chatbots and follow-up flows that greet, qualify and route every lead on WhatsApp, 24/7, so no enquiry goes cold.',chips:['WhatsApp chatbots','Lead qualification','CRM hand-off'],demo:true}
   ],
+  /* Scripted lead-qualifying chat demo shown on the AI Automation panel. Fully
+   deterministic (no API calls, nothing to leak) — it previews the kind of
+   WhatsApp qualifying flow built for clients, then hands off to the REAL
+   WhatsApp link with a message pre-filled from the visitor's own answers. */
+  CHATBOT_DEMO:{
+    intro:"Hi 👋 I'm a preview of the WhatsApp assistant I build for clients — try it.",
+    intents:[
+      {id:'ads',label:'Run Meta/Google ads',bot:'Got it — paid ads. What’s closest to your monthly budget?'},
+      {id:'site',label:'Build a website',bot:'Got it — a website. What stage are you at?'},
+      {id:'auto',label:'Automate my leads',bot:'Got it — lead automation. Where do enquiries come in today?'}
+    ],
+    followups:{
+      ads:[{id:'small',label:'Under ₹20k/mo'},{id:'mid',label:'₹20k–₹1L/mo'},{id:'big',label:'₹1L+/mo'}],
+      site:[{id:'none',label:'No site yet'},{id:'slow',label:'Have one, it’s slow/old'},{id:'ok',label:'Have one, needs more leads'}],
+      auto:[{id:'manual',label:'Manually, by phone/DM'},{id:'form',label:'A contact form'},{id:'mixed',label:'A mix of channels'}]
+    },
+    closing:"Thanks — that's exactly what I'd ask before quoting anything. Tap below and I'll pick this up for real on WhatsApp."
+  },
   PROCESS:[{n:'01',name:'Audit',head:'Find the leak.',text:'Tracking, offer, audience and account structure. Fix what is broken before adding spend.'},{n:'02',name:'Creative test',head:'Find the hook.',text:'Test angles and formats in small rounds until actual audience response points to a winner.'},{n:'03',name:'Scale',head:'Follow the signal.',text:'Put budget behind proven campaigns and watch lead quality, not just traffic.'},{n:'04',name:'Automate with AI',head:'Never miss a lead.',text:'AI chatbots greet, qualify and route WhatsApp enquiries, including outside office hours.'}],
-  FLOW:{before:['Ad click','Slow website','Missed call','Lost lead'],after:['Ad click','WhatsApp','Chatbot qualifies','CRM','Closed deal']},
+  // stat: optional one-line real number for the before/after section's caption
+  // (e.g. "Average reply time: 4 hours → 90 seconds"). [NEEDS SUHAIL'S INPUT]
+  // Until supplied, flowHTML() shows the honest journey caption alone, no invented figure.
+  FLOW:{before:['Ad click','Slow website','Missed call','Lost lead'],after:['Ad click','WhatsApp','Chatbot qualifies','CRM','Closed deal'],stat:null},
   /* TESTIMONIALS: empty until real, verified client quotes are supplied — never invent feedback.
      Add entries like {quote:'...',name:'...',role:'...'} to bring the section back; it renders
      automatically (wordsHTML) and the Contact kicker number re-numbers itself either way. */
@@ -70,15 +97,19 @@ const CONFIG={
     // dates as before, just no longer crammed into one line. Kept in the original order.
     {period:'Jun to Oct 2026',role:'Performance Marketer',org:'ScalUp Agency',text:'Performance accounts across travel, hospitality, retail and recruitment.'},
     {period:'Jan to Oct 2026',role:'Meta Ads Executive',org:'ScalUp Agency'},
-    // "Earlier chapter" entries have no specific dates on file — `note` renders a small
-    // placeholder tag (see xpHTML()) rather than leaving the gap unexplained.
+    // "Earlier chapter" entries below have no confirmed dates on file. Per the Dec 2026
+    // brief (Phase 1, item 1): entries with a `note` set are HIDDEN from the live timeline
+    // by xpHTML() rather than shown with a "dates to confirm" flag. They stay in this array,
+    // commented data intact, so nothing is lost — remove `note` (and fill in real `period`)
+    // once Suhail supplies the real dates, and the role reappears on the site automatically.
+    // [NEEDS SUHAIL'S INPUT: real start/end dates for each role below]
     {period:'Earlier chapter',role:'PhonePe',org:'Digital payments',note:'Dates to confirm'},
     {period:'Earlier chapter',role:'Shriram Life Insurance',org:'Insurance',note:'Dates to confirm'},
     {period:'Earlier chapter',role:'J&K Bank',org:'Banking',note:'Dates to confirm'},
     {period:'Earlier chapter',role:'Jamkash Vehiceads',org:'',note:'Dates to confirm'},
-    // FLAGGED FOR SUHAIL'S REVIEW (see redesign brief, item 9): no org or dates on file
-    // for this one. Left in per instructions — do not delete; confirm details or whether
-    // it should stay before this goes live.
+    // No org or dates on file for this one at all — confirm whether it belongs on the
+    // timeline, and if so with what org/dates, before it's unhidden.
+    // [NEEDS SUHAIL'S INPUT: org + dates, or confirm removal]
     {period:'Earlier chapter',role:'Mattsen Kumar',org:'',note:'Dates to confirm · flagged for your review'}
   ],
   TOOLS:[['Meta Ads Manager','Paid social','mega'],['Google Ads','Paid search','target'],['GA4','Analytics','chart'],['Pixel + CAPI','Attribution','pulse'],['Google Tag Manager','Tracking','tag'],['WhatsApp Business API','Conversations','msg'],['CRM hand-off','Lead routing','route'],['Zapier / n8n','Workflows','bolt'],['Claude / ChatGPT automations','AI flows','bot']]
