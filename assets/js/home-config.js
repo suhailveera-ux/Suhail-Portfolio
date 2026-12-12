@@ -61,8 +61,26 @@ const CONFIG={
     {a:'Google',b:'Ads',short:'Google',scene:'Conversion funnel',desc:'Search and Performance Max tuned to high-intent queries. Every call, form and booking enquiry gets a clear path back to spend.',chips:['Search & Performance Max','Conversion tracking','Landing pages']},
     {a:'Website',b:'Development',short:'Web',scene:'Landing page build',desc:'Fast, mobile-first websites and landing pages that match the promise of the ad and turn clicks into enquiries.',chips:['Landing pages','Speed & Core Web Vitals','WhatsApp & form capture'],cta:true},
     {a:'Local',b:'SEO',short:'SEO',scene:'Search ranking climb',desc:'Local and on-page SEO so you show up when people search “hotel in Srinagar” without paying for every click.',chips:['Local SEO','On-page & content','Google Business Profile']},
-    {a:'AI',b:'Automation',short:'AI',scene:'Neural lead network',desc:'Chatbots and follow-up flows that greet, qualify and route every lead on WhatsApp, 24/7, so no enquiry goes cold.',chips:['WhatsApp chatbots','Lead qualification','CRM hand-off']}
+    {a:'AI',b:'Automation',short:'AI',scene:'Neural lead network',desc:'Chatbots and follow-up flows that greet, qualify and route every lead on WhatsApp, 24/7, so no enquiry goes cold.',chips:['WhatsApp chatbots','Lead qualification','CRM hand-off'],demo:true}
   ],
+  /* Scripted lead-qualifying chat demo shown on the AI Automation panel. Fully
+   deterministic (no API calls, nothing to leak) — it previews the kind of
+   WhatsApp qualifying flow built for clients, then hands off to the REAL
+   WhatsApp link with a message pre-filled from the visitor's own answers. */
+  CHATBOT_DEMO:{
+    intro:"Hi 👋 I'm a preview of the WhatsApp assistant I build for clients — try it.",
+    intents:[
+      {id:'ads',label:'Run Meta/Google ads',bot:'Got it — paid ads. What’s closest to your monthly budget?'},
+      {id:'site',label:'Build a website',bot:'Got it — a website. What stage are you at?'},
+      {id:'auto',label:'Automate my leads',bot:'Got it — lead automation. Where do enquiries come in today?'}
+    ],
+    followups:{
+      ads:[{id:'small',label:'Under ₹20k/mo'},{id:'mid',label:'₹20k–₹1L/mo'},{id:'big',label:'₹1L+/mo'}],
+      site:[{id:'none',label:'No site yet'},{id:'slow',label:'Have one, it’s slow/old'},{id:'ok',label:'Have one, needs more leads'}],
+      auto:[{id:'manual',label:'Manually, by phone/DM'},{id:'form',label:'A contact form'},{id:'mixed',label:'A mix of channels'}]
+    },
+    closing:"Thanks — that's exactly what I'd ask before quoting anything. Tap below and I'll pick this up for real on WhatsApp."
+  },
   PROCESS:[{n:'01',name:'Audit',head:'Find the leak.',text:'Tracking, offer, audience and account structure. Fix what is broken before adding spend.'},{n:'02',name:'Creative test',head:'Find the hook.',text:'Test angles and formats in small rounds until actual audience response points to a winner.'},{n:'03',name:'Scale',head:'Follow the signal.',text:'Put budget behind proven campaigns and watch lead quality, not just traffic.'},{n:'04',name:'Automate with AI',head:'Never miss a lead.',text:'AI chatbots greet, qualify and route WhatsApp enquiries, including outside office hours.'}],
   // stat: optional one-line real number for the before/after section's caption
   // (e.g. "Average reply time: 4 hours → 90 seconds"). [NEEDS SUHAIL'S INPUT]
