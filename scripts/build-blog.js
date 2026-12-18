@@ -29,15 +29,20 @@ const OUT_BLOG_DIR = path.join(ROOT, 'blog');
 const ARROW_SVG =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
-function readPosts() {
-  if (!fs.existsSync(CONTENT_DIR)) return [];
-  const files = fs.readdirSync(CONTENT_DIR).filter(f => f.endsWith('.md'));
-  const posts = files.map(file => {
-    const raw = fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8');
+// Reads Markdown posts (content/blog) and WordPress-synced posts
+// (content/blog-wp, written by scripts/sync-wordpress.js). On a slug clash the
+// WordPress copy wins, since WordPress is the intended source going forward.
+const WP_CONTENT_DIR = path.join(ROOT, 'content', 'blog-wp');
+
+function readDir(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(f => f.endsWith('.md')).map(file => {
+    const raw = fs.readFileSync(path.join(dir, file), 'utf8');
     const { data, content } = parseFrontmatter(raw);
-    const { html, toc } = renderMarkdown(content);
-    const faq = extractFAQ(content);
-    const words = content.trim().split(/\s+/).filter(Boolean).length;
+    const isHtml = data.format === 'html';
+    const { html, toc } = isHtml ? { html: content, toc: [] } : renderMarkdown(content);
+    const faq = isHtml ? extractFAQHtml(content) : extractFAQ(content);
+    const words = content.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length;
     const readingTime = data.readingTime || Math.max(1, Math.round(words / 200));
     const slug = data.slug || slugify(data.title || file.replace(/\.md$/, ''));
     return {
@@ -49,11 +54,35 @@ function readPosts() {
       readingTime,
       status: data.status || 'draft',
       isDraft: (data.status || 'draft') !== 'published',
+      source: isHtml ? 'wordpress' : 'markdown',
     };
   });
+}
+
+function readPosts() {
+  const bySlug = new Map();
+  for (const post of readDir(CONTENT_DIR)) bySlug.set(post.slug, post);
+  for (const post of readDir(WP_CONTENT_DIR)) bySlug.set(post.slug, post);
+  const posts = [...bySlug.values()];
   // newest first
   posts.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
   return posts;
+}
+
+// FAQ extraction for WordPress HTML bodies: an <h2> containing "frequently asked
+// questions", followed by <h3>question</h3><p>answer</p> pairs, until the next <h2>.
+function extractFAQHtml(html) {
+  const m = html.match(/<h2[^>]*>[^<]*frequently asked questions[^<]*<\/h2>([\s\S]*?)(?=<h2[\s>]|$)/i);
+  if (!m) return [];
+  const faqs = [];
+  const re = /<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/gi;
+  let x;
+  while ((x = re.exec(m[1]))) {
+    const q = x[1].replace(/<[^>]+>/g, '').trim();
+    const a = x[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    if (q && a) faqs.push({ question: q, answer: a });
+  }
+  return faqs;
 }
 
 // Pulls Q/A pairs out of a "## Frequently Asked Questions" section (### per
