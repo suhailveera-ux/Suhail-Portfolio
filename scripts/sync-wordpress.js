@@ -22,6 +22,8 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'content', 'blog-wp');
+// Slugs that must never appear on the site (test/placeholder posts still in WordPress).
+const EXCLUDE = new Set(['hello-world', 'abcdefgg']);
 const WP_BASE = (process.env.WP_API_BASE || 'https://zippy-azure-sandpiper-89.hostingersite.com').replace(/\/$/, '');
 const PER_PAGE = 100;
 const MAX_PAGES = 20;
@@ -114,7 +116,7 @@ async function main() {
     return;
   }
 
-  const files = all.filter(p => p && p.slug).map(toMarkdownFile);
+  const files = all.filter(p => p && p.slug && !EXCLUDE.has(p.slug)).map(toMarkdownFile);
 
   // Only replace the folder after a successful fetch, so a bad response can't wipe posts.
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
