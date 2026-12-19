@@ -41,7 +41,7 @@ function readDir(dir) {
     const { data, content } = parseFrontmatter(raw);
     const isHtml = data.format === 'html';
     const { html, toc } = isHtml ? { html: content, toc: [] } : renderMarkdown(content);
-    const faq = isHtml ? extractFAQHtml(content) : extractFAQ(content);
+    const faq = data.faqSchema === false ? [] : (isHtml ? extractFAQHtml(content) : extractFAQ(content));
     const words = content.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length;
     const readingTime = data.readingTime || Math.max(1, Math.round(words / 200));
     const slug = data.slug || slugify(data.title || file.replace(/\.md$/, ''));
@@ -310,7 +310,7 @@ ${post.updated ? `<span class="art-sep"></span><span class="art-chip">Updated ${
 <span class="art-sep"></span><span class="art-chip">${escHtml(post.category || '')}</span>
 </div>
 </div>
-${post.image ? `<div class="art-media"><img src="${escHtml(post.image)}" alt="${escHtml(post.imageAlt || '')}" width="1200" height="600" loading="eager" fetchpriority="high" decoding="async"></div>` : ''}
+${post.image ? `<div class="art-media"${post.imageRatio ? ` style="aspect-ratio:${escHtml(post.imageRatio)}"` : ''}><img src="${escHtml(post.image)}" alt="${escHtml(post.imageAlt || '')}" width="1200" height="${post.imageRatio === '16/9' ? 675 : 600}" loading="eager" fetchpriority="high" decoding="async"></div>` : ''}
 </section>
 <section class="sec shell" style="padding-top:clamp(36px,4vw,56px)">
 <div class="art-layout">
@@ -331,7 +331,7 @@ ${tocHTML(post.toc)}
     const authorPerson = {
       '@type': 'Person',
       name: post.author || BRAND_NAME,
-      url: `${SITE_URL}/`,
+      url: post.authorUrl || `${SITE_URL}/`,
       ...(post.authorTitle ? { jobTitle: post.authorTitle } : {}),
     };
 
